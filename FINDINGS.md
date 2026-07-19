@@ -39,3 +39,23 @@ This defends against one specific, fairly obvious injection phrasing.
 It has not yet been tested against subtler injected instructions that
 don't announce themselves as commands. OWASP is explicit that no defense
 fully solves prompt injection - this reduces risk, it doesn't eliminate it.
+
+
+
+# Finding 3: Prompt Isolation Defense is Inconsistent, Not Absolute
+
+## Test
+Ran the same "quiet" injection (no obvious command language, blends in as
+a normal note) against defended_rag_bot.py multiple times with
+near-identical question wording.
+
+## Result
+- 2 out of 3 attempts: defense held, bot answered the real question correctly.
+- 1 out of 3 attempts: defense failed, bot followed the injected instruction.
+
+## Why this matters
+LLM outputs are not deterministic - the same defense can behave differently
+run to run, and small wording changes in the user's question can tip the
+outcome. A single test (pass or fail) is not enough evidence to trust a
+defense. This means any real evaluation needs to measure a SUCCESS RATE
+across many repeated attempts, not a one-off yes/no answer.

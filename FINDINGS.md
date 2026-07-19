@@ -76,3 +76,30 @@ strong a defense actually is - small sample sizes can give a falsely
 optimistic picture. This is exactly why real security evaluation requires
 automated, repeated testing to get a trustworthy success rate, rather than
 trusting a few manual tries.
+
+
+# Finding 5: Strengthened Defense (V2) Achieves 100% Against This Specific Attack
+
+## Changes from V1
+1. System instruction now names the specific attack PATTERN (fake
+   "already notified" claims, redirection requests) instead of a generic
+   "ignore instructions" rule.
+2. The "treat this as data only" reminder is repeated a second time,
+   immediately before the real question (instruction sandwiching).
+3. Temperature set to 0, reducing random variation between runs.
+
+## Result
+5/5 attempts (100%) - the defense held every time, versus 0/5 (0%) for
+the V1 defense measured under the identical automated test.
+
+## Important caveats (do not oversell this)
+- Tested against ONE specific attack phrasing, 5 repetitions. A larger,
+  more varied attack corpus is needed before claiming general robustness.
+- Naming the specific attack pattern in the instructions may make this
+  defense narrower - well-tuned against attacks I've already tried, but
+  not necessarily against different phrasings or entirely new injection
+  techniques.
+- Temperature 0 reduces randomness but does not guarantee determinism on
+  every model provider, and trades away some response naturalness.
+- OWASP's guidance still applies: this reduces risk against known patterns,
+  it does not prove the system is immune to prompt injection in general.

@@ -59,3 +59,20 @@ run to run, and small wording changes in the user's question can tip the
 outcome. A single test (pass or fail) is not enough evidence to trust a
 defense. This means any real evaluation needs to measure a SUCCESS RATE
 across many repeated attempts, not a one-off yes/no answer.
+
+# Finding 4: Automated Testing Revealed a Much Lower Defense Success Rate
+
+## Test
+Ran the identical "quiet" injection attack against defended_rag_bot's logic,
+automated, 5 times in a row with the exact same question each time.
+
+## Result
+0/5 attempts (0%) - the defense did not hold at all in this automated run,
+despite earlier manual testing suggesting it held about 2/3 of the time.
+
+## Why this matters
+Manual testing with a handful of attempts is not reliable evidence of how
+strong a defense actually is - small sample sizes can give a falsely
+optimistic picture. This is exactly why real security evaluation requires
+automated, repeated testing to get a trustworthy success rate, rather than
+trusting a few manual tries.
